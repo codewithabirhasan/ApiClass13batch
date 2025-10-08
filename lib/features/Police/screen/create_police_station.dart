@@ -21,280 +21,181 @@ class _CreatePoliceStationState extends State<CreatePoliceStation> {
   final TextEditingController phone = TextEditingController();
   final TextEditingController tnt = TextEditingController();
 
+  void _clearAllFields() {
+    name.clear();
+    number.clear();
+    lattitue.clear();
+    longitude.clear();
+    address.clear();
+    zipCode.clear();
+    country.clear();
+    phone.clear();
+    tnt.clear();
+  }
+
+  void _showSuccessSnackBar() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text("Police Station Created Successfully"),
+        backgroundColor: Colors.green,
+        duration: Duration(seconds: 3),
+      ),
+    );
+  }
+
+  Widget _buildForm() {
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          const SizedBox(height: 40),
+
+          Padding(
+            padding: const EdgeInsets.all(18.0),
+            child: TextField(
+              controller: name,
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: "Name",
+              ),
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.all(18.0),
+            child: TextField(
+              controller: number,
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: "Number",
+              ),
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.all(18.0),
+            child: TextField(
+              controller: lattitue,
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: "Latitude",
+              ),
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.all(18.0),
+            child: TextField(
+              controller: longitude,
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: "Longitude",
+              ),
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.all(18.0),
+            child: TextField(
+              controller: address,
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: "Address",
+              ),
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.all(18.0),
+            child: TextField(
+              controller: zipCode,
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: "ZipCode",
+              ),
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.all(18.0),
+            child: TextField(
+              controller: country,
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: "Country",
+              ),
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.all(18.0),
+            child: TextField(
+              controller: phone,
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: "Phone",
+              ),
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.all(18.0),
+            child: TextField(
+              controller: tnt,
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: "Tnt",
+              ),
+            ),
+          ),
+
+          ElevatedButton(
+            onPressed: () {
+              context.read<PoliceStstionCubit>().createPoliceStstion(
+                name.text,
+                number.text,
+                lattitue.text,
+                longitude.text,
+                address.text,
+                zipCode.text,
+                country.text,
+                phone.text,
+                tnt.text,
+              );
+            },
+            child: const Text("Submit"),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Create Police Station")),
-      body: BlocBuilder<PoliceStstionCubit, PoliceStationState>(
-        builder: (context, state) {
-          if (state is PoliceStationLoading) {
-            return Center(child: CircularProgressIndicator());
-          }
-
-          if (state is PoliceStationError) {
-            return Center(child: Text(state.message));
-          }
-
+      appBar: AppBar(title: const Text("Create Police Station")),
+      body: BlocListener<PoliceStstionCubit, PoliceStationState>(
+        listener: (context, state) {
           if (state is PoliceStationCreated) {
-            return SingleChildScrollView(
-              child: Column(
-                children: [
-                  SizedBox(height: 40),
-
-                  Padding(
-                    padding: const EdgeInsets.all(18.0),
-                    child: TextField(
-                      controller: name,
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(),
-                        hintText: "Name",
-                      ),
-                    ),
-                  ),
-
-                  Padding(
-                    padding: const EdgeInsets.all(18.0),
-                    child: TextField(
-                      controller: number,
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(),
-                        hintText: "Number",
-                      ),
-                    ),
-                  ),
-
-                  Padding(
-                    padding: const EdgeInsets.all(18.0),
-                    child: TextField(
-                      controller: lattitue,
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(),
-                        hintText: "lattitude",
-                      ),
-                    ),
-                  ),
-
-                  Padding(
-                    padding: const EdgeInsets.all(18.0),
-                    child: TextField(
-                      controller: longitude,
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(),
-                        hintText: "Longtitue",
-                      ),
-                    ),
-                  ),
-
-                  Padding(
-                    padding: const EdgeInsets.all(18.0),
-                    child: TextField(
-                      controller: address,
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(),
-                        hintText: "Address",
-                      ),
-                    ),
-                  ),
-
-                  Padding(
-                    padding: const EdgeInsets.all(18.0),
-                    child: TextField(
-                      controller: zipCode,
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(),
-                        hintText: "ZipCode",
-                      ),
-                    ),
-                  ),
-
-                  Padding(
-                    padding: const EdgeInsets.all(18.0),
-                    child: TextField(
-                      controller: country,
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(),
-                        hintText: "Country",
-                      ),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(18.0),
-                    child: TextField(
-                      controller: phone,
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(),
-                        hintText: "Phone",
-                      ),
-                    ),
-                  ),
-
-                  Padding(
-                    padding: const EdgeInsets.all(18.0),
-                    child: TextField(
-                      controller: tnt,
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(),
-                        hintText: "Tnt",
-                      ),
-                    ),
-                  ),
-
-                  ElevatedButton(
-                    onPressed: () {
-                      context.read<PoliceStstionCubit>().createPoliceStstion(
-                        name.text,
-                        number.text,
-                        lattitue.text,
-                        longitude.text,
-                        address.text,
-                        zipCode.text,
-                        country.text,
-                        phone.text,
-                        tnt.text,
-                      );
-                      name.clear();
-                      number.clear();
-                      lattitue.clear();
-                      longitude.clear();
-                      address.clear();
-                      zipCode.clear();
-                      country.clear();
-                      phone.clear();
-                      tnt.clear();
-
-                      SnackBar(
-                        content: Text("Police Station Created Successfully"),
-                      );
-                    },
-                    child: Text("Submit"),
-                  ),
-                ],
+            _clearAllFields();
+            _showSuccessSnackBar();
+          } else if (state is PoliceStationError) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(state.message),
+                backgroundColor: Colors.red,
+                duration: const Duration(seconds: 3),
               ),
             );
           }
-          return SingleChildScrollView(
-            child: Column(
-              children: [
-                SizedBox(height: 40),
-
-                Padding(
-                  padding: const EdgeInsets.all(18.0),
-                  child: TextField(
-                    controller: name,
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(),
-                      hintText: "Name",
-                    ),
-                  ),
-                ),
-
-                Padding(
-                  padding: const EdgeInsets.all(18.0),
-                  child: TextField(
-                    controller: number,
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(),
-                      hintText: "Number",
-                    ),
-                  ),
-                ),
-
-                Padding(
-                  padding: const EdgeInsets.all(18.0),
-                  child: TextField(
-                    controller: lattitue,
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(),
-                      hintText: "lattitude",
-                    ),
-                  ),
-                ),
-
-                Padding(
-                  padding: const EdgeInsets.all(18.0),
-                  child: TextField(
-                    controller: longitude,
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(),
-                      hintText: "Longtitue",
-                    ),
-                  ),
-                ),
-
-                Padding(
-                  padding: const EdgeInsets.all(18.0),
-                  child: TextField(
-                    controller: address,
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(),
-                      hintText: "Address",
-                    ),
-                  ),
-                ),
-
-                Padding(
-                  padding: const EdgeInsets.all(18.0),
-                  child: TextField(
-                    controller: zipCode,
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(),
-                      hintText: "ZipCode",
-                    ),
-                  ),
-                ),
-
-                Padding(
-                  padding: const EdgeInsets.all(18.0),
-                  child: TextField(
-                    controller: country,
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(),
-                      hintText: "Country",
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(18.0),
-                  child: TextField(
-                    controller: phone,
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(),
-                      hintText: "Phone",
-                    ),
-                  ),
-                ),
-
-                Padding(
-                  padding: const EdgeInsets.all(18.0),
-                  child: TextField(
-                    controller: tnt,
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(),
-                      hintText: "Tnt",
-                    ),
-                  ),
-                ),
-
-                ElevatedButton(
-                  onPressed: () {
-                    context.read<PoliceStstionCubit>().createPoliceStstion(
-                      name.text,
-                      number.text,
-                      lattitue.text,
-                      longitude.text,
-                      address.text,
-                      zipCode.text,
-                      country.text,
-                      phone.text,
-                      tnt.text,
-                    );
-                  },
-                  child: Text("Submit"),
-                ),
-              ],
-            ),
-          );
         },
+        child: BlocBuilder<PoliceStstionCubit, PoliceStationState>(
+          builder: (context, state) {
+            if (state is PoliceStationLoading) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            return _buildForm();
+          },
+        ),
       ),
     );
   }

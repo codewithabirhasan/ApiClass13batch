@@ -7,11 +7,13 @@ class PoliceStationInitial extends PoliceStationState {}
 
 class PoliceStationLoading extends PoliceStationState {}
 
+// Get All Police Station State
 class PoliceStationLoaded extends PoliceStationState {
   final List<PoliceStationModel> policeStstion;
-
   PoliceStationLoaded(this.policeStstion);
 }
+
+// Create Police Station State
 
 class PoliceStationCreated extends PoliceStationState {
   final PoliceStationModel policeStationModel;
@@ -19,8 +21,24 @@ class PoliceStationCreated extends PoliceStationState {
   PoliceStationCreated(this.policeStationModel);
 }
 
+
+// Update Police Station State
+  class PoliceStationUpdated extends PoliceStationState{
+     final PoliceStationModel policeStationModel;
+      PoliceStationUpdated(this.policeStationModel);
+
+  }
+
+// Delete Police Station State
+
+  class PoliceStationDeleted extends PoliceStationState{
+      final String message;
+      PoliceStationDeleted(this.message);
+
+  }
+
+// Error State
 class PoliceStationError extends PoliceStationState {
   final String message;
-
   PoliceStationError(this.message);
 }
